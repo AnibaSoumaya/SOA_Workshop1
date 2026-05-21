@@ -1,0 +1,61 @@
+<div class="container">
+  <h1>Test GET Back / Front</h1>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div class="section">
+    <h2>Unités d'enseignement</h2>
+    <button (click)="loadUE()" [disabled]="loadingUE">Rafraîchir UE</button>
+    <div *ngIf="loadingUE">Chargement des UE...</div>
+    <table *ngIf="!loadingUE && uniteEnseignements.length > 0">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Domaine</th>
+          <th>Responsable</th>
+          <th>Crédits</th>
+          <th>Semestre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ue of uniteEnseignements">
+          <td>{{ ue.code }}</td>
+          <td>{{ ue.domaine }}</td>
+          <td>{{ ue.responsable }}</td>
+          <td>{{ ue.credits }}</td>
+          <td>{{ ue.semestre }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!loadingUE && uniteEnseignements.length === 0">Aucune UE trouvée.</div>
+  </div>
+
+  <div class="section">
+    <h2>Modules</h2>
+    <button (click)="loadModules()" [disabled]="loadingModules">Rafraîchir Modules</button>
+    <div *ngIf="loadingModules">Chargement des modules...</div>
+    <table *ngIf="!loadingModules && modules.length > 0">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Coefficient</th>
+          <th>Volume horaire</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let module of modules">
+          <td>{{ module.matricule }}</td>
+          <td>{{ module.nom }}</td>
+          <td>{{ module.coefficient }}</td>
+          <td>{{ module.volumeHoraire }}</td>
+          <td>{{ module.type }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!loadingModules && modules.length === 0">Aucun module trouvé.</div>
+  </div>
+</div>
