@@ -1,26 +1,24 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { GetTestComponent } from './components/get-test/get-test.component';
-
-// Components
+import { ModuleComponent } from './components/module/module.component';
+import { UEComponent } from './components/ue/ue.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
     App,
-    GetTestComponent
+    ModuleComponent,
+    UEComponent
   ],
   imports: [
     BrowserModule,
-    CommonModule,
-    AppRoutingModule,
     HttpClientModule,
-    ReactiveFormsModule,
+    AppRoutingModule,
     FormsModule
   ],
   providers: [

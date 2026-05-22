@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { GetTestComponent } from './components/get-test/get-test.component';
+import { ModuleComponent } from './components/module/module.component';
+import { UEComponent } from './components/ue/ue.component';
 
 const routes: Routes = [
-  { path: '', component: GetTestComponent },
-  { path: '**', redirectTo: '' }
+  { path: '', redirectTo: '/modules', pathMatch: 'full' },
+  { path: 'modules', component: ModuleComponent },
+  { path: 'ue', component: UEComponent }
 ];
 
 @NgModule({

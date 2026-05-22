@@ -1,4 +1,4 @@
-import { UniteEnseignement } from './unite-enseignement.model';
+import { UniteEnseignement } from "./unite-enseignement";
 
 export enum TypeModule {
   TRANSVERSAL = 'TRANSVERSAL',

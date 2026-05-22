@@ -1,0 +1,81 @@
+<div class="page-header">
+  <h2>Gestion des unités d'enseignement</h2>
+  <p>Ajoutez, modifiez ou supprimez les unités d'enseignement</p>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+<div class="card">
+  <div class="card-header">
+    {{ editMode ? 'Modifier une UE' : 'Ajouter une UE' }}
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Code</label>
+      <input type="number" [(ngModel)]="formUE.code" [disabled]="editMode" placeholder="1" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Domaine</label>
+      <input type="text" [(ngModel)]="formUE.domaine" placeholder="Informatique" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Responsable</label>
+      <input type="text" [(ngModel)]="formUE.responsable" placeholder="Mme Dupont" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Crédits</label>
+      <input type="number" [(ngModel)]="formUE.credits" placeholder="6" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Semestre</label>
+      <input type="number" [(ngModel)]="formUE.semestre" placeholder="1" class="form-control" />
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" (click)="submitForm()">
+      {{ editMode ? 'Mettre à jour' : 'Ajouter' }}
+    </button>
+    <button *ngIf="editMode" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-state">Chargement en cours...</div>
+
+<div *ngIf="!loading && ues.length > 0" class="table-card">
+  <div class="table-toolbar">
+    <span>Liste des unités d'enseignement</span>
+    <small>{{ ues.length }} entrée(s)</small>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Domaine</th>
+        <th>Responsable</th>
+        <th>Crédits</th>
+        <th>Semestre</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ue of ues; trackBy: trackByCode">
+        <td><strong>{{ ue.code }}</strong></td>
+        <td>{{ ue.domaine }}</td>
+        <td>{{ ue.responsable }}</td>
+        <td>{{ ue.credits }}</td>
+        <td>{{ ue.semestre }}</td>
+        <td>
+          <div class="actions">
+            <button class="icon-btn" (click)="editUE(ue)" title="Modifier">✏️</button>
+            <button class="icon-btn del" (click)="deleteUE(ue.code)" title="Supprimer">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div *ngIf="!loading && ues.length === 0" class="empty-state">
+  <p>Aucune unité d'enseignement trouvée.</p>
+</div>

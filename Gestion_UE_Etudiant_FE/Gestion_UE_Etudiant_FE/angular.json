@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "Gestion_UE_Etudiant_FE": {
+    "gestion_ue_etudiant_fe": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -66,10 +66,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Gestion_UE_Etudiant_FE:build:production"
+              "buildTarget": "gestion_ue_etudiant_fe:build:production"
             },
             "development": {
-              "buildTarget": "Gestion_UE_Etudiant_FE:build:development"
+              "buildTarget": "gestion_ue_etudiant_fe:build:development"
             }
           },
           "defaultConfiguration": "development"

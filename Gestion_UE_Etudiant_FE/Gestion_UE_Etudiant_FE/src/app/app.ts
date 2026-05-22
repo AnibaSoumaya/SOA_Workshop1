@@ -7,5 +7,5 @@ import { Component, signal } from '@angular/core';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Gestion_UE_Etudiant_FE');
+  protected readonly title = signal('gestion_ue_etudiant_fe');
 }

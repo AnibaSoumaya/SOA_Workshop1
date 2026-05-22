@@ -1,0 +1,93 @@
+<div class="page-header">
+  <h2>Gestion des modules</h2>
+  <p>Ajoutez, modifiez ou supprimez les modules d'enseignement</p>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+<div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+<div class="card">
+  <div class="card-header">
+    {{ editMode ? 'Modifier le module' : 'Ajouter un module' }}
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Matricule</label>
+      <input type="text" [(ngModel)]="formModule.matricule" [disabled]="editMode" placeholder="M101" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Nom</label>
+      <input type="text" [(ngModel)]="formModule.nom" placeholder="Nom du module" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Coefficient</label>
+      <input type="number" [(ngModel)]="formModule.coefficient" placeholder="3" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Volume horaire</label>
+      <input type="number" [(ngModel)]="formModule.volumeHoraire" placeholder="30" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Type</label>
+      <select [(ngModel)]="formModule.type" class="form-control">
+        <option *ngFor="let t of moduleTypes" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+      <div class="form-group">
+        <label>Unité d'enseignement</label>
+        <select [(ngModel)]="formModule.uniteEnseignement" class="form-control">
+          <option [ngValue]="null">-- Aucune --</option>
+          <option *ngFor="let ue of ues" [ngValue]="ue">{{ ue.domaine }} - {{ ue.responsable }} ({{ ue.code }})</option>
+        </select>
+      </div>
+  </div>
+    <div class="form-actions">
+    <button class="btn btn-primary" (click)="submitForm()">
+      {{ editMode ? 'Mettre à jour' : 'Ajouter' }}
+    </button>
+    <button *ngIf="editMode" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading-state">Chargement en cours...</div>
+
+<div *ngIf="!loading && modules.length > 0" class="table-card">
+    <div class="table-toolbar">
+      <span>Liste des modules</span>
+      <small>{{ modules.length }} entrée(s)</small>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Coef.</th>
+          <th>Vol. h.</th>
+          <th>Type</th>
+          <th>UE</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let module of modules; trackBy: trackByMatricule">
+            <td><strong>{{ module.matricule }}</strong></td>
+            <td>{{ module.nom }}</td>
+            <td>{{ module.coefficient }}</td>
+            <td>{{ module.volumeHoraire }}h</td>
+            <td><span class="badge" [ngClass]="getBadgeClass(module.type)">{{ module.type }}</span></td>
+            <td>{{ module.uniteEnseignement?.domaine }} - {{ module.uniteEnseignement?.responsable }}</td>
+            <td>
+              <div class="actions">
+                <button class="icon-btn" (click)="editModule(module)" title="Modifier">✏️</button>
+                <button class="icon-btn del" (click)="deleteModule(module.matricule)" title="Supprimer">🗑️</button>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+<div *ngIf="!loading && modules.length === 0" class="empty-state">
+  <p>Aucun module trouvé.</p>
+</div>

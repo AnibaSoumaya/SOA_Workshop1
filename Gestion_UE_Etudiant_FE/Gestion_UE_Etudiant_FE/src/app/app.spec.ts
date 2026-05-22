@@ -24,6 +24,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Gestion_UE_Etudiant_FE');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, gestion_ue_etudiant_fe');
   });
 });

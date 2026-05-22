@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #111;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.card {
+  background: #fff;
+  border: 0.5px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  margin-bottom: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-control {
+  padding: 8px 12px;
+  border: 0.5px solid rgba(0,0,0,0.2);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  color: #111;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.form-control:focus {
+  border-color: rgba(0,0,0,0.4);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+}
+
+.form-control:disabled {
+  background: #f5f5f3;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 0.5px solid rgba(0,0,0,0.08);
+}
+
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0.5px solid rgba(0,0,0,0.15);
+  background: #fff;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: #f0f0ee;
+}
+
+.btn-primary {
+  background: #185FA5;
+  color: #E6F1FB;
+  border-color: #185FA5;
+}
+
+.btn-primary:hover {
+  background: #0C447C;
+  border-color: #0C447C;
+}
+
+.btn-secondary {
+  background: #f0f0ee;
+  color: #444;
+  border-color: rgba(0,0,0,0.1);
+}
+
+.btn-secondary:hover {
+  background: #e4e4e2;
+}
+
+.table-card {
+  background: #fff;
+  border: 0.5px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.table-toolbar {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(0,0,0,0.08);
+}
+
+.table-toolbar span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111;
+}
+
+.table-toolbar small {
+  font-size: 12px;
+  color: #888;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  background: #f9f9f7;
+}
+
+th {
+  padding: 10px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 20px;
+  color: #111;
+  border-top: 0.5px solid rgba(0,0,0,0.06);
+}
+
+tr:hover td {
+  background: #f9f9f7;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-prof  { background: #E6F1FB; color: #0C447C; }
+.badge-trans { background: #EAF3DE; color: #27500A; }
+.badge-rech  { background: #EEEDFE; color: #3C3489; }
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 0.5px solid rgba(0,0,0,0.1);
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: #f0f0ee;
+}
+
+.icon-btn.del:hover {
+  background: #FCEBEB;
+  border-color: #F09595;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 14px;
+}
+
+.alert-danger {
+  background: #FCEBEB;
+  color: #A32D2D;
+  border: 0.5px solid #F09595;
+}
+
+.alert-success {
+  background: #EAF3DE;
+  color: #3B6D11;
+  border: 0.5px solid #97C459;
+}
+
+.alert-info {
+  background: #E6F1FB;
+  color: #0C447C;
+  border: 0.5px solid #85B7EB;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-size: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+  font-size: 14px;
+  background: #fff;
+  border: 0.5px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+}
